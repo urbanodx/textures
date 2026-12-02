@@ -40,7 +40,9 @@ inline style, images from `'self'`). Modifiers: `tx-fade-r`, `-l`, `-t`, `-b`, `
 one side), `tx-move` (drifts one tile in `--tx-speed`, default 120 s; off under reduced motion; not for `no-repeat`
 textures).
 
-In a React or Vite app: `bun add github:urbanodx/textures`, then `import '@urbanodx/textures/textures.css'`.
+In a React or Vite app: `npm i git+https://github.com/urbanodx/textures.git#pro` (uses your git login), then
+`import '@urbanodx/textures/textures.css'`. Bun cannot fetch this private repo (its `github:` and `git+https` paths
+fail without a token); in a bun repo run the npm line once or copy the files with `textures install`.
 
 Rules from the first use (Host Managers, 2026-12-02):
 - Keep textures out of charts, tables and anything with numbers. Contour lines are noise, never a map of a real place.

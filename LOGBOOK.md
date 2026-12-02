@@ -25,7 +25,8 @@ have tons of textures in the game that we made long time ago void gacha". Moved 
 Improvements over v0.1:
 - A Python package with a `textures` command (`list`, `install`, `effect`, `sample`, `build`, `check`, `examples`,
   `gallery`, `void-sync`), installable with `uvx --from git+https://github.com/urbanodx/textures`, and a `package.json`
-  so React and Vite apps take the CSS and the three.js materials with `bun add github:urbanodx/textures`.
+  so React and Vite apps take the CSS and the three.js materials with `npm i git+https://github.com/urbanodx/textures.git#pro`
+  (checked: installs, `voidMaterial` builds a ShaderMaterial; bun's GitHub fetch cannot read a private repo).
 - `textures.css` is now generated from the catalogue: each texture has a default strength (`--tx-a`, so a plain
   `class="tx tx-grain"` already looks right), every url carries `?v=<file hash>` against week-long caches, and
   `tx-move` drifts a texture one tile at a time (off under reduced motion).
@@ -43,7 +44,7 @@ with 34 modes) and the shader catalogue (`shaderCatalog.ts`) are copied word for
 renders each in headless Chrome (WebGL on SwiftShader): a 512 px ball and a 1200 x 630 hero frame (orb right, space
 for a headline left). The game's particle sprites are the Kenney Particle Pack (CC0), copied with their credit.
 
-Checks: `textures check` passes; `textures list`, `install` (three files and only their classes, refuses an unknown
+Checks: `uvx --from git+https://github.com/urbanodx/textures textures install` works from GitHub; `textures check` passes; `textures list`, `install` (three files and only their classes, refuses an unknown
 name) and every effect ran; all 18 textures, 13 effect examples, 34 balls and the sprites looked at in the gallery at
 1440 px. Tiling seams were checked on the v0.1 textures with a tile corner in mid swatch; the two new blue-noise
 textures repeat because the map is toroidal.
