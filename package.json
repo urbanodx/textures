@@ -1,0 +1,18 @@
+{
+  "name": "@urbanodx/textures",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Our own texture stock (SVG masks + CSS) and Void Gacha's three.js materials",
+  "type": "module",
+  "style": "src/urbanodx_textures/assets/textures.css",
+  "files": ["src/urbanodx_textures/assets"],
+  "exports": {
+    "./textures.css": "./src/urbanodx_textures/assets/textures.css",
+    "./stock/*": "./src/urbanodx_textures/assets/stock/*",
+    "./void": "./src/urbanodx_textures/assets/void/void-material.js",
+    "./void/*": "./src/urbanodx_textures/assets/void/*",
+    "./sprites/*": "./src/urbanodx_textures/assets/sprites/*"
+  },
+  "peerDependencies": { "three": ">=0.150" },
+  "peerDependenciesMeta": { "three": { "optional": true } }
+}

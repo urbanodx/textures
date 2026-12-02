@@ -1,0 +1,46 @@
+/* urbanodx/textures: our own texture stock. Copy this file with the stock/ folder next to it (or run
+   `textures install`). Strict CSP friendly: no inline style, images from 'self'.
+
+   <div class="tx tx-contour tx-fade-r">...</div>
+
+   The texture is a mask on a ::before layer behind the element's content. Its colour is --tx-ink (default: the text
+   colour) and its strength --tx-alpha (default: a per-texture value, --tx-a). Set both in the site's CSS, per theme:
+   .hero{--tx-ink:var(--rule-2);--tx-alpha:1} */
+
+.tx{position:relative;isolation:isolate}
+.tx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--tx-ink,currentColor);opacity:var(--tx-alpha,var(--tx-a,.14));-webkit-mask-repeat:repeat;mask-repeat:repeat;-webkit-mask-position:0 0;mask-position:0 0}
+
+/* fades: the colour runs out toward one side, so text on the other side stays clean */
+.tx-fade-r::before{background:linear-gradient(90deg,transparent 35%,var(--tx-ink,currentColor) 85%)}
+.tx-fade-l::before{background:linear-gradient(270deg,transparent 35%,var(--tx-ink,currentColor) 85%)}
+.tx-fade-b::before{background:linear-gradient(180deg,transparent 30%,var(--tx-ink,currentColor))}
+.tx-fade-t::before{background:linear-gradient(0deg,transparent 30%,var(--tx-ink,currentColor))}
+.tx-corner::before{background:radial-gradient(110% 90% at 100% 0,var(--tx-ink,currentColor),transparent 70%)}
+
+/* textures */
+.tx-contour{--tx-a:0.16;--tx-mx:1200px}.tx-contour::before{-webkit-mask-image:url(stock/contour.svg?v=d90eff23);mask-image:url(stock/contour.svg?v=d90eff23);-webkit-mask-size:1200px 720px;mask-size:1200px 720px}
+.tx-contour-ridge{--tx-a:0.14;--tx-mx:960px}.tx-contour-ridge::before{-webkit-mask-image:url(stock/contour-ridge.svg?v=9fe0342d);mask-image:url(stock/contour-ridge.svg?v=9fe0342d);-webkit-mask-size:960px 960px;mask-size:960px 960px}
+.tx-drift{--tx-a:0.14;--tx-mx:1200px}.tx-drift::before{-webkit-mask-image:url(stock/drift.svg?v=b54a13b6);mask-image:url(stock/drift.svg?v=b54a13b6);-webkit-mask-size:1200px 720px;mask-size:1200px 720px}
+.tx-hatch{--tx-a:0.12;--tx-mx:480px}.tx-hatch::before{-webkit-mask-image:url(stock/hatch.svg?v=adb5dbfd);mask-image:url(stock/hatch.svg?v=adb5dbfd);-webkit-mask-size:480px 480px;mask-size:480px 480px}
+.tx-rings{--tx-a:0.14}.tx-rings::before{-webkit-mask-image:url(stock/rings.svg?v=91e54431);mask-image:url(stock/rings.svg?v=91e54431);-webkit-mask-size:800px 800px;mask-size:800px 800px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.tx-scanlines{--tx-a:0.18;--tx-mx:4px}.tx-scanlines::before{-webkit-mask-image:url(stock/scanlines.svg?v=744b7c1c);mask-image:url(stock/scanlines.svg?v=744b7c1c);-webkit-mask-size:4px 3px;mask-size:4px 3px}
+.tx-halftone-edge{--tx-a:1;--tx-mx:18px;--tx-my:100%}.tx-halftone-edge::before{-webkit-mask-image:url(stock/halftone-edge.svg?v=e5bc0d86);mask-image:url(stock/halftone-edge.svg?v=e5bc0d86);-webkit-mask-size:18px 65px;mask-size:18px 65px;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:0 100%;mask-position:0 100%}
+.tx-halftone-bloom{--tx-a:0.14}.tx-halftone-bloom::before{-webkit-mask-image:url(stock/halftone-bloom.svg?v=fd844821);mask-image:url(stock/halftone-bloom.svg?v=fd844821);-webkit-mask-size:640px 640px;mask-size:640px 640px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.tx-dot-grid{--tx-a:0.22;--tx-mx:24px}.tx-dot-grid::before{-webkit-mask-image:url(stock/dot-grid.svg?v=8f326126);mask-image:url(stock/dot-grid.svg?v=8f326126);-webkit-mask-size:24px 24px;mask-size:24px 24px}
+.tx-stipple{--tx-a:0.2;--tx-mx:400px}.tx-stipple::before{-webkit-mask-image:url(stock/stipple.svg?v=143b56d1);mask-image:url(stock/stipple.svg?v=143b56d1);-webkit-mask-size:400px 400px;mask-size:400px 400px}
+.tx-grain{--tx-a:0.07;--tx-mx:220px}.tx-grain::before{-webkit-mask-image:url(stock/grain.svg?v=1746052b);mask-image:url(stock/grain.svg?v=1746052b);-webkit-mask-size:220px 220px;mask-size:220px 220px}
+.tx-grain-riso{--tx-a:0.09;--tx-mx:260px}.tx-grain-riso::before{-webkit-mask-image:url(stock/grain-riso.svg?v=14c13995);mask-image:url(stock/grain-riso.svg?v=14c13995);-webkit-mask-size:260px 260px;mask-size:260px 260px}
+.tx-dither-edge{--tx-a:1;--tx-mx:64px;--tx-my:100%}.tx-dither-edge::before{-webkit-mask-image:url(stock/dither-edge.svg?v=96d9ed2f);mask-image:url(stock/dither-edge.svg?v=96d9ed2f);-webkit-mask-size:64px 96px;mask-size:64px 96px;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:0 100%;mask-position:0 100%}
+.tx-dither-blue{--tx-a:1;--tx-mx:128px;--tx-my:100%}.tx-dither-blue::before{-webkit-mask-image:url(stock/dither-blue.svg?v=29f1d124);mask-image:url(stock/dither-blue.svg?v=29f1d124);-webkit-mask-size:128px 96px;mask-size:128px 96px;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:0 100%;mask-position:0 100%}
+.tx-stipple-even{--tx-a:0.2;--tx-mx:384px}.tx-stipple-even::before{-webkit-mask-image:url(stock/stipple-even.svg?v=0fb76547);mask-image:url(stock/stipple-even.svg?v=0fb76547);-webkit-mask-size:384px 384px;mask-size:384px 384px}
+.tx-dither-noise{--tx-a:0.12;--tx-mx:160px}.tx-dither-noise::before{-webkit-mask-image:url(stock/dither-noise.svg?v=c60b3f7e);mask-image:url(stock/dither-noise.svg?v=c60b3f7e);-webkit-mask-size:160px 160px;mask-size:160px 160px}
+.tx-mosaic{--tx-a:0.1;--tx-mx:360px}.tx-mosaic::before{-webkit-mask-image:url(stock/mosaic.svg?v=4baa79d2);mask-image:url(stock/mosaic.svg?v=4baa79d2);-webkit-mask-size:360px 360px;mask-size:360px 360px}
+.tx-glyphs{--tx-a:0.14;--tx-mx:480px}.tx-glyphs::before{-webkit-mask-image:url(stock/glyphs.svg?v=77bbfa5d);mask-image:url(stock/glyphs.svg?v=77bbfa5d);-webkit-mask-size:480px 280px;mask-size:480px 280px}
+.tx-holo{--tx-a:.4}.tx-holo::before{-webkit-mask-image:none;mask-image:none;background:linear-gradient(115deg,#ffd1e8 0%,#c8e7ff 22%,#d9ffe4 42%,#fff3c4 60%,#e5d4ff 80%,#ffd1e8 100%)}
+.tx-bloom{--tx-a:.35}.tx-bloom::before{-webkit-mask-image:none;mask-image:none;background:radial-gradient(60% 55% at 70% 30%,var(--tx-ink,currentColor),transparent 70%),radial-gradient(45% 40% at 20% 80%,var(--tx-ink-2,var(--tx-ink,currentColor)),transparent 70%);filter:blur(24px)}
+
+/* motion: the texture drifts one tile in --tx-speed (default 120 s); off for readers who ask for less motion */
+.tx-move::before{animation:tx-move var(--tx-speed,120s) linear infinite}
+@keyframes tx-move{to{-webkit-mask-position:var(--tx-mx,240px) var(--tx-my,0);mask-position:var(--tx-mx,240px) var(--tx-my,0)}}
+@media (prefers-reduced-motion:reduce){.tx-move::before{animation:none}}
+@media print{.tx::before{display:none}}

@@ -1,0 +1,112 @@
+# textures
+
+Our own texture stock, image effects and Void Gacha's materials, for any UrbanoDX project. Everything is drawn from
+code and seeds (no source image, nothing of anyone else's, nothing to pay), except the Kenney particle sprites (CC0,
+credited). Started 2026-12-02 instead of paying for a texture site (Urbano: "create our own stock of similar looks and
+not pay, then store them somewhere so we can reuse them in other projects").
+
+Status and history: [LOGBOOK.md](LOGBOOK.md). Gallery of everything: `gallery.html` (see "Look at it" below).
+
+| What | Where |
+|---|---|
+| 18 textures: black SVGs used as CSS masks, most seamless tiles | `src/urbanodx_textures/assets/stock/` |
+| `textures.css`: one class each, fades, motion, two colour-only looks | `src/urbanodx_textures/assets/textures.css` |
+| 9 image effects: halftone, dither (Bayer, Floyd, Atkinson, blue noise), ASCII, contour, riso, CRT, mosaic, stipple, duotone | `textures effect ...` |
+| 34 Void Gacha materials as plain three.js, a ball and a 1200 x 630 hero frame each | `src/urbanodx_textures/assets/void/` |
+| Kenney Particle Pack sprites (CC0) used in Void Gacha | `src/urbanodx_textures/assets/sprites/` |
+
+## Use it in a site (CSS)
+
+```bash
+uvx --from git+https://github.com/urbanodx/textures textures install --to backend/src/web/static/tex contour grain
+```
+
+That copies the chosen SVGs into `<dir>/stock/` and writes `<dir>/textures.css` with only their classes (every url
+carries `?v=<hash>`, so a changed file never hides behind a week of cache). Link it, then:
+
+```html
+<div class="hero tx tx-contour tx-fade-r">...</div>
+```
+
+```css
+/* the site's own CSS, per theme */
+.hero{--tx-ink:var(--rule-2);--tx-alpha:1}
+@media (prefers-color-scheme:dark){.hero{--tx-ink:#22353f}}
+```
+
+`.tx` paints a `::before` layer behind the content in `--tx-ink` (default: the text colour) at `--tx-alpha` (default:
+the texture's own `--tx-a`), cut by the SVG as a mask. One file serves every theme, and a strict CSP allows it (no
+inline style, images from `'self'`). Modifiers: `tx-fade-r`, `-l`, `-t`, `-b`, `tx-corner` (the colour runs out toward
+one side), `tx-move` (drifts one tile in `--tx-speed`, default 120 s; off under reduced motion; not for `no-repeat`
+textures).
+
+In a React or Vite app: `bun add github:urbanodx/textures`, then `import '@urbanodx/textures/textures.css'`.
+
+Rules from the first use (Host Managers, 2026-12-02):
+- Keep textures out of charts, tables and anything with numbers. Contour lines are noise, never a map of a real place.
+- Fade them away from text; grain at alpha .04 to .08; lines one step off the background colour, never full ink.
+- A full-width texture on a centred block needs `main{overflow-x:clip}` (or the box-shadow full-bleed trick), or it
+  adds a sideways scrollbar.
+
+## Effects on a picture
+
+```bash
+uvx --from git+https://github.com/urbanodx/textures textures effect halftone photo.jpg out.svg --cols 90
+textures effect dither photo.jpg out.png --method blue --scale 3      # bayer2/4/8, floyd, atkinson, blue, noise
+textures effect riso photo.jpg out.jpg --inks '#0078bf,#ff48b0'
+textures effect duotone photo.jpg out.webp --inks '#0b2a3a,#f4d9a8'
+textures effect contour "text:Dubai" out.svg --levels 14 --blur 9    # any effect on a word instead of a picture
+```
+
+All take `--ink`, `--paper` and `--width` (working width, default 1200); see `effects.py` for each one's options. SVG
+out stays sharp at any size; PNG, JPG or WebP for photos. Run them only on pictures we have the rights to: our own
+photos and renders, never a listing's or another company's photo.
+
+## Void Gacha materials (three.js)
+
+```js
+import * as THREE from 'three'
+import { voidMaterial, VOID_SHADERS } from '@urbanodx/textures/void'
+
+const mat = voidMaterial(THREE, { shader: 'aurora', color: '#00e5ff', color2: '#ff0099' })
+mesh.material = mat          // each frame: mat.uniforms.uTime.value = clock.getElapsedTime()
+```
+
+`VOID_SHADERS` lists all 34 (name, rarity, GLSL mode, iridescence, glitch, transparency, glow, wireframe). Any other
+option sets the uniform of that name (`uPatternScale`, `uFresnelPower`, `uBlendMode`, ...). The game is the source:
+after its shaders change, `textures void-sync ~/GitHub/urbanodx/void-gacha`, then
+`uv run --with websocket-client --with pillow python tools/bake_void.py` to bake the balls and hero frames again
+(headless Chrome with WebGL; three.js from jsDelivr).
+
+## Look at it
+
+```bash
+cd ~/GitHub/urbanodx/textures && python3 -m http.server 8962 --bind 127.0.0.1
+# http://127.0.0.1:8962/gallery.html
+```
+
+## Change or add something
+
+```bash
+uv run textures build        # redraw the stock and textures.css
+uv run textures check        # exits 1 when the committed stock is not what the code draws
+uv run textures examples     # redraw examples/
+uv run textures gallery      # rewrite gallery.html
+```
+
+A texture is one function in `stock.py` under `@texture(name, w, h, use, look, repeat=, position=, alpha=, group=)`
+that returns an SVG drawn in black; the CSS class comes from that line. Seeds are fixed, so a rebuild gives the same
+bytes. Look at it in the gallery in light and dark, run `check`, bump the version in `pyproject.toml`, `package.json`
+and `__init__.py`, and add a LOGBOOK entry. Branch `pro` only; no CI, nothing deploys from here.
+
+## Layout
+
+```text
+src/urbanodx_textures/
+  stock.py      the textures and the CSS generator      fields.py   noise fields, blue noise, marching squares
+  effects.py    picture -> look                         void.py     void-sync from the game
+  gallery.py    gallery.html                            cli.py      the `textures` command
+  assets/       what sites copy: stock/, textures.css, void/, sprites/
+examples/       each effect on the sample picture (drawn by `textures sample`, ours)
+tools/          bake_void.py and void-bake.html (dev only)
+```

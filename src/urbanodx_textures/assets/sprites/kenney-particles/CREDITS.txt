@@ -1,0 +1,2 @@
+Particle sprites from the Kenney Particle Pack (https://kenney.nl/assets/particle-pack), used in Void Gacha.
+License: CC0 1.0 Universal (public domain), no attribution required.

@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Void bake</title>
+<style>html,body{margin:0;background:#05060a}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js"}}</script>
+<script type="module">
+// Renders one Void Gacha material ball at a time for tools/bake_void.py: window.bake(slug, time) -> PNG data URL.
+import * as THREE from 'three'
+import { voidMaterial, VOID_SHADERS } from '../src/urbanodx_textures/assets/void/void-material.js'
+const size = 512
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setPixelRatio(1)
+renderer.setSize(size, size)
+renderer.setClearColor(0x05060a, 1)
+document.body.appendChild(renderer.domElement)
+const scene = new THREE.Scene()
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 20)
+camera.position.set(0, 0.35, 3.3)
+camera.lookAt(0, 0, 0)
+const smooth = new THREE.IcosahedronGeometry(1, 6)
+const wire = new THREE.IcosahedronGeometry(1, 2)
+const mesh = new THREE.Mesh(smooth)
+mesh.rotation.set(0.35, 0.6, 0)
+scene.add(mesh)
+window.shaders = Object.keys(VOID_SHADERS)
+window.bake = (slug, time) => {
+  const mat = voidMaterial(THREE, { shader: slug })
+  mat.uniforms.uTime.value = time
+  mesh.geometry = mat.wireframe ? wire : smooth
+  mesh.material = mat
+  renderer.render(scene, camera)
+  return renderer.domElement.toDataURL('image/png')
+}
+// a panel: 1200 x 630, the orb large on the right and dark void on the left for a headline (heroes, social cards)
+const panel = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+panel.setPixelRatio(1)
+panel.setSize(1200, 630)
+panel.setClearColor(0x05060a, 1)
+const pcam = new THREE.PerspectiveCamera(32, 1200 / 630, 0.01, 20)
+pcam.position.set(0, 0, 4.6)
+pcam.lookAt(0, 0, 0)
+const pscene = new THREE.Scene()
+const pmesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 7))
+pmesh.rotation.set(0.2, 0.4, 0)
+pmesh.position.set(1.22, -0.04, 0)
+const pwire = new THREE.IcosahedronGeometry(1, 2)
+const psmooth = pmesh.geometry
+pscene.add(pmesh)
+window.panel = (slug, time) => {
+  const mat = voidMaterial(THREE, { shader: slug })
+  mat.uniforms.uTime.value = time
+  pmesh.geometry = mat.wireframe ? pwire : psmooth
+  pmesh.material = mat
+  panel.render(pscene, pcam)
+  return panel.domElement.toDataURL('image/png')
+}
+window.ready = true
+</script>
