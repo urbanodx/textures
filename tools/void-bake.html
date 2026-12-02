@@ -54,5 +54,16 @@ window.panel = (slug, time) => {
   panel.render(pscene, pcam)
   return panel.domElement.toDataURL('image/png')
 }
+// a GIF frame: t in [0, 1) turns the ball once and swings uTime there and back, so the loop closes on itself
+window.frame = (slug, t) => {
+  const mat = voidMaterial(THREE, { shader: slug })
+  mat.uniforms.uTime.value = 2.2 + 0.9 * Math.sin(2 * Math.PI * t)
+  mesh.geometry = mat.wireframe ? wire : smooth
+  mesh.material = mat
+  mesh.rotation.set(0.35, 0.6 + 2 * Math.PI * t, 0)
+  renderer.render(scene, camera)
+  mesh.rotation.set(0.35, 0.6, 0)
+  return renderer.domElement.toDataURL('image/png')
+}
 window.ready = true
 </script>

@@ -1,5 +1,7 @@
 # textures
 
+![urbanodx/textures: our own texture stock, image effects and Void Gacha's materials](docs/banner.jpg)
+
 Our own texture stock, image effects and Void Gacha's materials, for any UrbanoDX project. Everything is drawn from
 code and seeds (no source image, nothing of anyone else's, nothing to pay), except the Kenney particle sprites (CC0,
 credited). Started 2026-12-02 instead of paying for a texture site (Urbano: "create our own stock of similar looks and
@@ -15,6 +17,10 @@ Status and history: [LOGBOOK.md](LOGBOOK.md). Gallery of everything: `gallery.ht
 | 34 Void Gacha materials as plain three.js, a ball and a 1200 x 630 hero frame each | `src/urbanodx_textures/assets/void/` |
 | Kenney Particle Pack sprites (CC0) used in Void Gacha | `src/urbanodx_textures/assets/sprites/` |
 
+The 18 textures at full strength (on a site they sit one step off the background colour):
+
+![The 18 textures: contour, contour-ridge, drift, hatch, rings, scanlines, halftone-edge, halftone-bloom, dot-grid, stipple, stipple-even, grain, grain-riso, dither-edge, dither-blue, dither-noise, mosaic, glyphs](docs/textures.png)
+
 ## Use it in a site (CSS)
 
 ```bash
@@ -28,6 +34,8 @@ carries `?v=<hash>`, so a changed file never hides behind a week of cache). Link
 <div class="hero tx tx-contour tx-fade-r">...</div>
 ```
 
+![The same hero with tx-contour and tx-grain in a light and a dark theme](docs/in-use.jpg)
+
 ```css
 /* the site's own CSS, per theme */
 .hero{--tx-ink:var(--rule-2);--tx-alpha:1}
@@ -38,7 +46,9 @@ carries `?v=<hash>`, so a changed file never hides behind a week of cache). Link
 the texture's own `--tx-a`), cut by the SVG as a mask. One file serves every theme, and a strict CSP allows it (no
 inline style, images from `'self'`). Modifiers: `tx-fade-r`, `-l`, `-t`, `-b`, `tx-corner` (the colour runs out toward
 one side), `tx-move` (drifts one tile in `--tx-speed`, default 120 s; off under reduced motion; not for `no-repeat`
-textures).
+textures). Sped up here; the tiles are seamless, so the loop never jumps:
+
+![tx-glyphs, tx-mosaic and tx-hatch drifting with tx-move](docs/motion.gif)
 
 In a React or Vite app: `npm i git+https://github.com/urbanodx/textures.git#pro` (uses your git login), then
 `import '@urbanodx/textures/textures.css'`. Bun cannot fetch this private repo (its `github:` and `git+https` paths
@@ -52,6 +62,8 @@ Rules from the first use (Host Managers, 2026-12-02):
 
 ## Effects on a picture
 
+<img src="docs/effects.gif" width="420" align="right" alt="The sample picture through each effect, one after another">
+
 ```bash
 uvx --from git+https://github.com/urbanodx/textures textures effect halftone photo.jpg out.svg --cols 90
 textures effect dither photo.jpg out.png --method blue --scale 3      # bayer2/4/8, floyd, atkinson, blue, noise
@@ -64,7 +76,13 @@ All take `--ink`, `--paper` and `--width` (working width, default 1200); see `ef
 out stays sharp at any size; PNG, JPG or WebP for photos. Run them only on pictures we have the rights to: our own
 photos and renders, never a listing's or another company's photo.
 
+<br clear="right">
+
+![The sample picture through every effect: halftone, blue noise dither, ASCII, contour, riso, CRT, duotone, stipple, mosaic, Bayer dither and contour on a word](docs/effects.jpg)
+
 ## Void Gacha materials (three.js)
+
+![Six Void Gacha materials turning: Aurora, Cosmic-Foam Drift, Solar-Flare, Matrix Cascade, Chrome, Dimension-rift](docs/void.gif)
 
 ```js
 import * as THREE from 'three'
@@ -80,6 +98,10 @@ after its shaders change, `textures void-sync ~/GitHub/urbanodx/void-gacha`, the
 `uv run --with websocket-client --with pillow python tools/bake_void.py` to bake the balls and hero frames again
 (headless Chrome with WebGL; three.js from jsDelivr).
 
+All 34, as the baked balls in `assets/void/balls/`:
+
+![All 34 Void Gacha materials as balls, with their names](docs/void-all.jpg)
+
 ## Look at it
 
 ```bash
@@ -94,6 +116,7 @@ uv run textures build        # redraw the stock and textures.css
 uv run textures check        # exits 1 when the committed stock is not what the code draws
 uv run textures examples     # redraw examples/
 uv run textures gallery      # rewrite gallery.html
+uv run --with websocket-client --with pillow python tools/readme_media.py   # redraw this README's pictures in docs/
 ```
 
 A texture is one function in `stock.py` under `@texture(name, w, h, use, look, repeat=, position=, alpha=, group=)`
@@ -110,5 +133,6 @@ src/urbanodx_textures/
   gallery.py    gallery.html                            cli.py      the `textures` command
   assets/       what sites copy: stock/, textures.css, void/, sprites/
 examples/       each effect on the sample picture (drawn by `textures sample`, ours)
-tools/          bake_void.py and void-bake.html (dev only)
+docs/           this README's pictures and GIFs (tools/readme_media.py from tools/readme.html)
+tools/          bake_void.py, void-bake.html, readme_media.py, readme.html (dev only)
 ```

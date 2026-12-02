@@ -1,0 +1,107 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>README media</title>
+<link rel="stylesheet" href="../src/urbanodx_textures/assets/textures.css">
+<style>
+/* Each section is screenshotted on its own by tools/readme_media.py into docs/. */
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;font:15px/1.4 system-ui,sans-serif;color:#14202a}
+section{width:1200px;margin:0 0 40px}
+
+/* banner: the library in one frame */
+#banner{height:380px;position:relative;overflow:hidden;background:#0b141b;color:#e7eef1;--tx-ink:#2a4250;--tx-alpha:1;padding:64px 72px}
+#banner h1{font:600 72px/1 Georgia,serif;margin:0 0 14px;letter-spacing:-.02em}
+#banner p{font-size:21px;margin:0;color:#b4c1c8;max-width:28em}
+#banner .chips{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap;max-width:620px}
+#banner .chips span{border:1px solid #2f414d;border-radius:999px;padding:5px 13px;font-size:14px;color:#c9d4da;background:#0b141bcc}
+#banner img{position:absolute;right:56px;top:22px;width:284px;height:284px;border-radius:50%}
+#banner .edge{position:absolute;left:0;right:0;bottom:0;height:65px;color:#f6f4ef;--tx-ink:#f6f4ef;--tx-alpha:1}
+
+/* the sheet: every texture at full strength */
+#sheet{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:24px;background:#f6f4ef}
+#sheet figure{margin:0}
+#sheet .t{height:150px;border-radius:10px;background:#fff;border:1px solid #e1ddd3;color:#14202a;--tx-alpha:.9;overflow:hidden}
+#sheet .t.tx-halftone-edge,#sheet .t.tx-dither-edge,#sheet .t.tx-dither-blue{--tx-alpha:1}
+#sheet figcaption{font:13px ui-monospace,Menlo,monospace;margin-top:6px;color:#3d4b57}
+
+/* in use: one hero, light and dark */
+#inuse{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:14px;overflow:hidden}
+#inuse .hero{height:330px;padding:44px 40px;position:relative}
+#inuse .light{background:#f1f5f5;color:#0e1b26;--tx-ink:#a9bfc5;--tx-alpha:1}
+#inuse .dark{background:#101c24;color:#e7eef1;--tx-ink:#2a4250;--tx-alpha:1}
+#inuse .eyebrow{font-size:13px;font-weight:600;color:#0b5f6e;margin:0 0 10px}
+#inuse .dark .eyebrow{color:#6cc3d1}
+#inuse h2{font:500 38px/1.08 Georgia,serif;margin:0 0 14px;max-width:11em;letter-spacing:-.015em}
+#inuse p{margin:0;max-width:24em;color:inherit;opacity:.78}
+#inuse .btn{display:inline-block;margin-top:22px;background:#0b5f6e;color:#fff;border-radius:10px;padding:11px 18px;font-weight:600}
+#inuse .dark .btn{background:#6cc3d1;color:#06141a}
+#inuse .grain{position:absolute;inset:0;--tx-ink:#0e1b26;--tx-alpha:.06}
+#inuse .dark .grain{--tx-ink:#e7eef1;--tx-alpha:.05}
+
+/* motion frames: --ox moves the mask one tile across */
+#motion{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;background:#0b141b}
+#motion .m{height:220px;border-radius:10px;background:#101c24;color:#6cc3d1;--tx-alpha:.75;position:relative}
+#motion .m::before{-webkit-mask-position:var(--ox,0px) var(--oy,0px);mask-position:var(--ox,0px) var(--oy,0px)}
+#motion .m.edge{--oy:100%;--tx-alpha:1}
+#motion b{position:absolute;left:14px;top:12px;font:600 14px ui-monospace,Menlo,monospace;color:#e7eef1}
+
+/* effects: the sample and eight looks */
+#effects{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px;background:#f6f4ef}
+#effects figure{margin:0}
+#effects img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px;display:block;border:1px solid #e1ddd3}
+#effects figcaption{font:13px ui-monospace,Menlo,monospace;margin-top:5px;color:#3d4b57}
+
+/* effects slideshow: one frame, the script swaps the picture */
+#slides{width:720px;background:#f6f4ef;padding:14px}
+#slides img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#fff;border-radius:8px}
+#slides figcaption{font:600 18px/1 ui-monospace,Menlo,monospace;margin-top:10px;color:#14202a}
+#slides figure{margin:0}
+</style>
+
+<section id="banner" class="tx tx-contour-ridge tx-fade-r">
+  <h1>urbanodx/textures</h1>
+  <p>Our own texture stock, image effects and Void Gacha's materials. Drawn from code, free on every site.</p>
+  <div class="chips"><span>18 textures</span><span>9 image effects</span><span>34 three.js materials</span><span>CSS masks, any theme</span><span>strict CSP friendly</span></div>
+  <img src="../src/urbanodx_textures/assets/void/balls/cosmic-foam-drift.webp" alt="">
+  <div class="edge tx tx-halftone-edge"></div>
+</section>
+
+<section id="sheet"></section>
+
+<section id="inuse">
+  <div class="hero light tx tx-contour tx-fade-r"><div class="grain tx tx-grain"></div>
+    <p class="eyebrow">tx-contour + tx-grain</p><h2>Holiday home managers in Dubai</h2>
+    <p>Same SVG file on both sides: the colour comes from the site's CSS.</p><span class="btn">Show managers</span></div>
+  <div class="hero dark tx tx-contour tx-fade-r"><div class="grain tx tx-grain"></div>
+    <p class="eyebrow">same classes, dark theme</p><h2>Holiday home managers in Dubai</h2>
+    <p>Same SVG file on both sides: the colour comes from the site's CSS.</p><span class="btn">Show managers</span></div>
+</section>
+
+<section id="motion">
+  <div class="m tx tx-glyphs" data-w="480"><b>tx-glyphs tx-move</b></div>
+  <div class="m tx tx-mosaic" data-w="360"><b>tx-mosaic tx-move</b></div>
+  <div class="m tx tx-hatch" data-w="480"><b>tx-hatch tx-move</b></div>
+</section>
+
+<section id="effects"></section>
+
+<section id="slides"><figure><img id="slide" src="../examples/source.jpg" alt=""><figcaption id="cap">source</figcaption></figure></section>
+
+<script>
+const NAMES = ['contour','contour-ridge','drift','hatch','rings','scanlines','halftone-edge','halftone-bloom','dot-grid',
+  'stipple','stipple-even','grain','grain-riso','dither-edge','dither-blue','dither-noise','mosaic','glyphs']
+document.getElementById('sheet').innerHTML = NAMES.map(n =>
+  `<figure><div class="t tx tx-${n}"></div><figcaption>${n}</figcaption></figure>`).join('')
+const FX = [['source.jpg','source'],['halftone.svg','halftone'],['dither-blue.png','dither blue'],['ascii.svg','ascii'],
+  ['contour.svg','contour'],['riso.jpg','riso'],['crt.jpg','crt'],['duotone.webp','duotone'],['stipple.svg','stipple'],
+  ['mosaic.png','mosaic'],['dither-bayer.png','dither bayer'],['text-contour.svg','contour on text']]
+document.getElementById('effects').innerHTML = FX.map(([f, c]) =>
+  `<figure><img src="../examples/${f}" alt=""><figcaption>${c}</figcaption></figure>`).join('')
+// frame t in [0,1): move every motion panel by t of its tile (the loop closes on itself)
+window.motion = t => document.querySelectorAll('#motion .m').forEach(el =>
+  el.style.setProperty('--ox', (-t * Number(el.dataset.w)) + 'px'))
+window.slide = i => { const [f, c] = FX[i]; document.getElementById('slide').src = '../examples/' + f;
+  document.getElementById('cap').textContent = c; return FX.length }
+window.fxCount = FX.length
+window.ready = true
+</script>

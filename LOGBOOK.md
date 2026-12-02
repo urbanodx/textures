@@ -3,7 +3,7 @@
 # Update it with every logbook entry. Contract: urbanodx/monorepo docs/CONVENTIONS.md, Project status.
 status: active
 goal: 'One shared stock of textures, image effects and game materials that every UrbanoDX project uses instead of paying a texture site'
-now: 'v0.2.0 on GitHub (private) since 2026-12-02: 18 textures, 9 effects, 34 Void Gacha materials, Kenney sprites; first user Host Managers (its own copy of contour, halftone-edge, grain)'
+now: 'v0.2.0 on GitHub (private) since 2026-12-02: 18 textures, 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain)'
 next:
   - 'When a site next wants a texture, install it from here (textures install) and note the site in this logbook'
   - 'If Void Gacha adds or changes a shader: textures void-sync, then tools/bake_void.py'
@@ -15,6 +15,18 @@ updated: 2026-12-02
 # textures · Logbook
 
 What happened to the library and why. Newest entry first. How to use it: [README.md](README.md).
+
+## 2026-12-02: pictures and GIFs in the README
+
+Urbano: "add images and gifs to the description". GitHub's repo "About" line takes text only, so the pictures went into
+the README: a banner, the 18 textures at full strength, one hero in light and dark, three textures drifting with
+`tx-move`, the sample picture through each effect (a GIF and a sheet), six Void Gacha materials turning and all 34 balls.
+
+All of it is drawn by the library itself: `tools/readme.html` lays each picture out with the real `textures.css`,
+`tools/readme_media.py` screenshots it in headless Chrome (WebGL on SwiftShader for the materials) and writes `docs/`.
+`void-bake.html` gained `frame(slug, t)`, which turns a ball once and swings its time there and back so the GIF loops
+without a jump. Stills are 1600 px wide (sharp on a retina screen); 7 MB in all, most of it the two looping GIFs.
+Rerun the script after a texture, effect or material changes.
 
 ## 2026-12-02: v0.2.0, its own repo, Void Gacha's materials
 
