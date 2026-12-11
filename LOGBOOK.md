@@ -3,18 +3,51 @@
 # Update it with every logbook entry. Contract: urbanodx/monorepo docs/CONVENTIONS.md, Project status.
 status: active
 goal: 'One shared stock of textures, image effects and game materials that every UrbanoDX project uses instead of paying a texture site'
-now: 'v0.2.0 on GitHub (private) since 2026-12-02: 18 textures, 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain)'
+now: 'v0.2.0 on GitHub (public) since 2026-12-02: 18 textures, 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain). Since 2026-12-11 also living/: a WebGL2 demo of moving ASCII letters (grass, wheat, fire, water, aurora, your photo)'
 next:
   - 'When a site next wants a texture, install it from here (textures install) and note the site in this logbook'
   - 'If Void Gacha adds or changes a shader: textures void-sync, then tools/bake_void.py'
+  - 'If a site wants the living letters as a hero: a poster frame plus click to play, never an autoplay loop (landing media contract)'
 waiting_on_urbano: []
 recheck: []
-updated: 2026-12-02
+updated: 2026-12-11
 ---
 
 # textures · Logbook
 
 What happened to the library and why. Newest entry first. How to use it: [README.md](README.md).
+
+## 2026-12-11: living letters demo (grass, wheat, fire, water, aurora, your photo)
+
+Urbano, after an X post about `yusen-dev/living-ascii` (a still image turned into swaying ASCII grass, MIT): "replicate,
+do a demo for me, add different stuff like fire, water, grass". Their repo was read, not copied: `living/index.html`
+is our own, plain WebGL2 in one file. How it works and how to run it: README "Living letters".
+
+Six scenes: grass (190k strands combed by wind, drifting light pools), wheat at sunset with perspective, a campfire
+(five flames carved by rising noise, coals, embers), a sunset sea (13 waves, sun sparkles on small facets), an aurora
+over a lake that mirrors it, and your own photo (strands follow its texture). Each scene has its own letter set; a
+second set covers sky and lake, and side letters (`- ~ =`) lie along the motion where up letters (`| ! l`) stand on it.
+
+Checked in the browser pane (Chrome, 1728 x 1080 at 1x) and in headless Chrome for `docs/living.jpg`:
+- No console errors in any scene; scene buttons, the letter size slider and the per-scene strength label work.
+- GPU time a frame (render, then a 1-pixel readPixels to wait for the GPU, 12 frames): grass 2.0 ms, wheat 2.3,
+  fire 3.0, water 1.1, aurora 2.5.
+- Letter mode against the plain picture, mean pixel brightness: grass 0.94, wheat 0.77, fire 0.75, water 0.82,
+  aurora 0.86 (first build: 0.54 to 0.68, fixed with bolder letters and a brighter glow).
+- Mouse push: sweeping the pointer across the grass changed that spot by 11.5 green levels on average, a far corner 0.
+- Photo mode on `examples/source.jpg` (a flat drawing, the worst case): runs; hard edges smear, as expected.
+
+Not checked: the frame rate on a real screen (the pane was hidden, so Chrome throttled it); pressing Record and Save
+picture (this Chrome reports MP4 recording support); a 2x retina screen; Safari and Firefox.
+
+Decisions:
+- Wrote our own over cloning theirs: real letters turned to any angle (they draw 32 fixed stroke shapes), fire, water
+  and aurora besides photos, and no npm, three.js or ffmpeg to install.
+- In `living/`, outside the npm `files` and the Python package, so installs and the 0.2.0 version stay as they were.
+- A letter may be at most 3.2x the picture's colour, the rest goes into the glow: higher boosts turned strokes neon.
+- Over-bright colours fade toward white keeping their hue (`roll`), instead of clipping to lime around the suns.
+- Photo strands get gentler shading than the drawn scenes, so pale yellows stay yellow instead of going olive.
+- Status block said the repo is private; GitHub says public (checked 2026-12-11), so the line now says public.
 
 ## 2026-12-02: pictures and GIFs in the README
 

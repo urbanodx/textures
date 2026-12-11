@@ -16,6 +16,7 @@ Status and history: [LOGBOOK.md](LOGBOOK.md). Gallery of everything: `gallery.ht
 | 9 image effects: halftone, dither (Bayer, Floyd, Atkinson, blue noise), ASCII, contour, riso, CRT, mosaic, stipple, duotone | `textures effect ...` |
 | 34 Void Gacha materials as plain three.js, a ball and a 1200 x 630 hero frame each | `src/urbanodx_textures/assets/void/` |
 | Kenney Particle Pack sprites (CC0) used in Void Gacha | `src/urbanodx_textures/assets/sprites/` |
+| Living letters: grass, wheat, fire, water, aurora or your photo as moving ASCII (WebGL2 demo) | `living/index.html` |
 
 The 18 textures at full strength (on a site they sit one step off the background colour):
 
@@ -102,6 +103,39 @@ All 34, as the baked balls in `assets/void/balls/`:
 
 ![All 34 Void Gacha materials as balls, with their names](docs/void-all.jpg)
 
+## Living letters (WebGL2)
+
+![Grass, fire, a sunset sea and an aurora drawn with letters that turn with the motion](docs/living.jpg)
+
+A scene drawn with ASCII letters that move: each cell picks a letter by brightness and turns it to follow the motion
+under it, so from afar it reads as the picture and up close it is all moving letters. Our own take on the idea behind
+`yusen-dev/living-ascii` (MIT), written from scratch: plain WebGL2 in one file, no build, nothing to install.
+
+```bash
+cd ~/GitHub/urbanodx/textures && python3 -m http.server 8964 --bind 127.0.0.1
+# http://127.0.0.1:8964/living/
+```
+
+Scenes: grass, wheat at sunset, fire, a sunset sea, an aurora over a lake, and your own photo (drop it on the page;
+grass, fur, hair and wheat work best, faces and buildings smear). Move the mouse to push the scene. Keys: 1 to 6
+scenes, M letters on or off, C strands and letters side by side, Space pause, H hide the panel. The panel saves a
+picture or records 6 seconds (MP4 where the browser can). `?scene=fire&t=11&ui=0` opens a scene at a moment with the
+panel hidden; that is how `docs/living.jpg` was taken (headless Chrome, `--use-angle=metal`).
+
+How it works, three passes a frame:
+
+1. **Field:** the scene's colour and the direction of motion at every pixel. Grass, wheat and photos are about 190k
+   instanced strands whose tips lag their roots in the wind; a photo's strands follow its own texture (structure
+   tensor). Fire, water and the aurora are full-screen shaders.
+2. **Cells:** 3 x 3 samples per letter cell; a letter from the scene's set by brightness; colours solved so the cell
+   still averages back to the picture (the letter at most 3.2x the picture's colour, the rest goes into a glow).
+3. **Letters:** each cell's letter turned to the heading. Up letters (`| ! l`) stand along the motion, side letters
+   (`- ~ =`, stretched to the cell width) lie along it. A scene may tag pixels for a second set: sky and lake use side
+   letters.
+
+1.1 to 3.0 ms a frame at 1728 x 1080 on this Mac's GPU. Letter mode keeps 75 to 94% of the picture's brightness; fire
+loses the most, since its white core cannot get brighter than white.
+
 ## Look at it
 
 ```bash
@@ -135,4 +169,5 @@ src/urbanodx_textures/
 examples/       each effect on the sample picture (drawn by `textures sample`, ours)
 docs/           this README's pictures and GIFs (tools/readme_media.py from tools/readme.html)
 tools/          bake_void.py, void-bake.html, readme_media.py, readme.html (dev only)
+living/         index.html: the living letters demo (WebGL2, one file, not part of the package)
 ```
