@@ -3,19 +3,70 @@
 # Update it with every logbook entry. Contract: urbanodx/monorepo docs/CONVENTIONS.md, Project status.
 status: active
 goal: 'One shared stock of textures, image effects and game materials that every UrbanoDX project uses instead of paying a texture site'
-now: 'v0.2.0 on GitHub (public) since 2026-12-02: 18 textures, 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain). Since 2026-12-11 also living/: a WebGL2 demo of moving ASCII letters (grass, wheat, fire, water, aurora, your photo)'
+now: 'v0.2.0 on GitHub (public) since 2026-12-02: 18 textures, 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain). Since 2026-12-11 also living/: a WebGL2 demo of moving ASCII letters, nine scenes or your photo, live on https://textures.urbanodx.com/living/ (private urbanodx/textures-site rebuilds it from pro every hour)'
 next:
   - 'When a site next wants a texture, install it from here (textures install) and note the site in this logbook'
   - 'If Void Gacha adds or changes a shader: textures void-sync, then tools/bake_void.py'
   - 'If a site wants the living letters as a hero: a poster frame plus click to play, never an autoplay loop (landing media contract)'
 waiting_on_urbano: []
-recheck: []
+recheck:
+  - date: 2026-12-18
+    what: 'Pulse component textures: living_view and living_share counts since 2026-12-11 (did sharing the link bring people?)'
 updated: 2026-12-11
 ---
 
 # textures · Logbook
 
 What happened to the library and why. Newest entry first. How to use it: [README.md](README.md).
+
+## 2026-12-11: living letters v0.2, live on textures.urbanodx.com
+
+Urbano: "do another round of improvements and additions then share a link of the textures (deployed version) so i
+can share it". Commits 158a799 (this repo), `urbanodx/textures-site` 450001304 (new, private), monorepo d4f7fb489.
+
+**Live:** https://textures.urbanodx.com/living/ (`/` redirects there; the texture gallery is at `/gallery.html`).
+
+What is new in the demo (README "Living letters"):
+- Four scenes: rain on a town at night (lightning timed in JS so thunder follows it, puddles that mirror the lit
+  windows, rings where drops land), snow in a pine forest under the moon, a stick of incense whose smoke tears into
+  ribbons, a spiral galaxy whose stars move along its arms with a small black hole under the mouse.
+- Four looks: Color, Green and Amber screens with faint scan lines, Ink on paper (dense letters in the dark parts).
+- Quiet sound per scene made with Web Audio (wind, fire with crackles, surf, rain and thunder, room tone, two pads),
+  off by default, remembered, silent in a hidden tab, short click on buttons; Tour (a new scene every 14 s), Full
+  screen, Copy link (scene, look and sliders ride in the URL; the share sheet on phones).
+- Phones: the panel starts folded behind a Show panel button, drag pushes the scene, touch wording, no keys line.
+- Slow machines: below 26 frames a second on a visible page the page steps down (field 1920 to 1440 to 1100 px,
+  fewer strands, lower pixel ratio) and says "lighter".
+- The script is `living/app.js` so the live site keeps a strict CSP; `living/og.jpg` is the link picture.
+
+How it is served: `urbanodx/textures` is public and the org's runner group does not serve public repos, so the new
+private `urbanodx/textures-site` holds only the serving files (nginx, compose, Makefile, CD). Its image clones this
+repo at the `pro` tip (`git ls-remote`), on push there, by hand and every hour at :23; an unchanged commit reuses the
+cached image. One `nginx:1.31.8-alpine` container on `traefik-public`, loopback 8179, Cloudflare proxied A record set
+with `cf-dns.py`. Every response says `X-Robots-Tag: noindex, nofollow`; `robots.txt` is open for link previews.
+Usage counts go through `/api/track` to Pulse as component `textures` (exempt from silence cards).
+
+Checked:
+- Every scene and look in headless Chrome on the GPU (pictures in `docs/living.jpg`); no console errors.
+- GPU time a frame at 1024 x 768 (render plus a 1-pixel readPixels, 12 frames): grass 1.8 ms, wheat 1.6, fire 2.0,
+  water 1.0, aurora 2.2, rain 1.0, snow 1.6, smoke 2.3, galaxy 0.8.
+- Pushing with the pointer changes the picture near it and leaves a far corner as it was (smoke, galaxy, rain, snow).
+- Link settings round-trip (`?scene=snow&look=amber&size=14&force=1.5&glow=0.3`), keys 8, L and T, sound beds switch
+  per scene and the setting is saved, the phone layout at 375 x 812.
+- Live through Cloudflare: health, `/`, `/living/`, `app.js`, `og.jpg`, gallery, robots all answer; the page runs
+  under the CSP; a real view reached Pulse (200), an empty one is refused (422); Facebook, X, Slack, WhatsApp,
+  Telegram and Discord preview bots all get the page and the picture.
+
+Not checked: how the sound sounds (only that it starts, switches and stops); a slow machine really stepping down;
+Safari and Firefox; a real phone. Cloudflare's own bot-check script is blocked by the CSP, as on loop.urbanodx.com.
+
+Decisions:
+- A private site repo over opening the runner group to public repos: that would let any public repo in the org run
+  code on ovh-gra.
+- Hourly rebuild in the site repo over a second deploy step to remember: a textures commit is live within the hour.
+- noindex: urbanodx.com subdomains stay out of search since 2026-12-04; this one is for sharing, not ranking.
+- Per-scene glow (snow 0.45, galaxy 0.6, rain 0.7): at full glow flakes, stars and drops became squares.
+- Ink on paper caps the densest letter at 78%: pure black turned into a grid of blobs.
 
 ## 2026-12-11: living letters demo (grass, wheat, fire, water, aurora, your photo)
 
