@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from . import ASSETS, __version__
+from .gradients import GROUNDS, LOOKS, SHOWN
 from .stock import CATALOGUE, CSS_ONLY
 
 GROUPS = (("lines", "Lines"), ("dots", "Dots"), ("noise", "Grain"), ("pixels", "Pixels"))
@@ -32,6 +33,13 @@ def _card(name: str, use: str, meta: str, fade: str = "") -> str:
             f'<code>class="tx tx-{name}"</code></div></article>')
 
 
+def _gradient(name: str, accent: str) -> str:
+    pics = "".join(f'<a href="examples/gradients/{name}-{t}.webp"><img src="examples/gradients/{name}-{t}.webp" width="1440" '
+                   f'height="720" alt="{name} on a {t} ground" loading="lazy"></a>' for t in GROUNDS)
+    return (f'<figure class="grad"><div>{pics}</div><figcaption><b>{name}</b> {html.escape(LOOKS[name][1])} '
+            f'<span class="mute"><i style="background:{accent}"></i>{accent}</span></figcaption></figure>')
+
+
 def gallery(root: Path) -> str:
     sections = []
     for key, title in GROUPS:
@@ -43,10 +51,10 @@ def gallery(root: Path) -> str:
             meta = (f"Like: {html.escape(t.look)} · tile {t.w} x {t.h}, {t.repeat} · default alpha {t.alpha:g} · "
                     f"{_kb(ASSETS / 'stock' / f'{t.name}.svg')}")
             cards.append(_card(t.name, t.use, meta, fade))
-        sections.append(f'<h2>{title}</h2><div class="grid">{"".join(cards)}</div>')
+        sections.append(f'<h2 id="{key}">{title}</h2><div class="grid">{"".join(cards)}</div>')
     css_only = "".join(_card(n, u, "CSS only, no file") for n, u in (
         ("holo", "An iridescent sheen over a card or badge"), ("bloom", "Two soft blurred lights behind a hero")))
-    sections.append(f'<h2>Colour only</h2><div class="grid">{css_only}</div>')
+    sections.append(f'<h2 id="colour">Colour only</h2><div class="grid">{css_only}</div>')
 
     ex = root / "examples"
     figs = []
@@ -66,6 +74,9 @@ def gallery(root: Path) -> str:
                       f'<figcaption>{p.stem}</figcaption></figure>'
                       for p in sorted((ASSETS / "sprites" / "kenney-particles").glob("*.png")))
     n_tex = len(CATALOGUE)
+    grads = "".join(_gradient(n, a) for n, a in SHOWN.items())
+    jump = " ".join(f'<a href="#{i}">{t}</a>' for i, t in (("gradients", "Gradients"), *GROUPS, ("colour", "Colour only"),
+                    ("effects", "Image effects"), ("void", "Void Gacha materials"), ("sprites", "Sprites")))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>urbanodx/textures</title>
@@ -75,7 +86,7 @@ def gallery(root: Path) -> str:
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}}
 main{{max-width:1280px;margin:0 auto;padding:36px 20px 96px}}
-h1{{font:600 40px/1.05 Georgia,serif;margin:0 0 6px}}
+h1{{font:600 clamp(28px,8.6vw,40px)/1.05 Georgia,serif;margin:0 0 6px}}
 h2{{font:600 26px/1.2 Georgia,serif;margin:56px 0 14px;padding-top:18px;border-top:1px solid var(--ink)}}
 .lede{{max-width:76ch;color:#3d4b57}}
 .ver{{font:13px ui-monospace,Menlo,monospace;color:var(--mute)}}
@@ -107,26 +118,43 @@ figcaption{{font-size:14px;margin-top:6px}}
 .ball figcaption{{font-size:13px;display:flex;flex-direction:column;gap:2px}}
 .sprites{{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}}
 .spr img{{width:100%;aspect-ratio:1;object-fit:contain;background:#05060a;border-radius:10px;display:block}}
+nav{{display:flex;flex-wrap:wrap;gap:4px 20px;margin:18px 0}}
+a{{color:inherit;text-underline-offset:3px}}
+a:focus-visible{{outline:2px solid var(--ink);outline-offset:3px}}
+.grad{{margin:0 0 28px}}
+.grad>div{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+.grad img{{width:100%;height:auto;display:block;border-radius:10px}}
+.grad figcaption{{font-size:15px;margin-top:8px}}
+.grad .mute{{white-space:nowrap;margin-left:8px}}
+.grad i{{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}}
+@media (max-width:620px){{.grid{{grid-template-columns:1fr}}.grad>div{{grid-template-columns:1fr}}}}
 </style></head><body><main>
 <h1>urbanodx/textures</h1>
-<p class="ver">v{__version__} · {n_tex} textures, 2 colour-only looks, 9 image effects, {len(shaders)} Void Gacha materials, Kenney sprites</p>
-<p class="lede">Our own texture stock, drawn from code and seeds: free on every UrbanoDX site, nothing of anyone else's
-(except the CC0 sprites, credited). Each texture is a black SVG used as a CSS mask, so it takes the site's own colour and
-one file serves light and dark. Cards show it in use at its default strength, then at full strength below.</p>
+<p class="ver">v{__version__} · {len(SHOWN)} gradients, {n_tex} textures, 2 colour-only looks, 9 image effects, {len(shaders)} Void Gacha materials, Kenney sprites</p>
+<p class="lede">Gradients, textures and image effects for UrbanoDX sites, all drawn from code. The code is on
+<a href="https://github.com/urbanodx/textures">GitHub</a>. See also the <a href="living/">living letters</a>.</p>
+<nav aria-label="Sections">{jump}</nav>
+<h2 id="gradients">Gradients</h2>
+<p class="lede">Ten looks, each drawn from two colours: a site's accent and its background. Click one to see it full size.</p>
+{grads}
+<pre>textures gradient silk band.webp --accent '#c2410c' --ground '#0b0c10'</pre>
+<h2 id="textures">Textures</h2>
+<p class="lede">Each one takes the site's own colour, and one file serves light and dark. Cards show it as used, then at full
+strength below.</p>
 <pre>uvx --from git+https://github.com/urbanodx/textures textures install --to static/tex contour grain
 &lt;div class="hero tx tx-contour tx-fade-r"&gt;...&lt;/div&gt;
 .hero{{--tx-ink:var(--rule-2);--tx-alpha:1}}   /* the site's CSS, per theme */</pre>
 {"".join(sections)}
-<h2>Image effects</h2>
+<h2 id="effects">Image effects</h2>
 <p class="lede"><code>textures effect &lt;name&gt; in.jpg out.svg</code> turns any picture we own, or a line of text
 (<code>text:Homes</code>), into one of these looks.</p>
 <div class="fx">{"".join(figs)}</div>
-<h2>Void Gacha materials</h2>
+<h2 id="void">Void Gacha materials</h2>
 <p class="lede">The {len(shaders)} holographic shaders made for Void Gacha, as plain three.js:
 <code>voidMaterial(THREE, {{shader: 'aurora'}})</code> from <code>void/void-material.js</code>. Each ball links to a
 1200 x 630 hero frame of the same material.</p>
 <div class="void"><div class="balls">{balls}</div></div>
-<h2>Sprites</h2>
+<h2 id="sprites">Sprites</h2>
 <p class="lede">Kenney Particle Pack (CC0), the particles Void Gacha uses.</p>
 <div class="void"><div class="sprites">{sprites}</div></div>
 </main></body></html>

@@ -138,7 +138,9 @@ def main(argv: list[str] | None = None) -> None:
         print("stock matches the code")
     elif args.cmd == "examples":
         from .effects import examples
-        for name, size in examples(_repo_root() / "examples"):
+        from .gradients import examples as gradients
+        ex = _repo_root() / "examples"
+        for name, size in examples(ex) + gradients(ex):
             print(f"examples/{name}  {size // 1024} KB")
     elif args.cmd == "gallery":
         from .gallery import write

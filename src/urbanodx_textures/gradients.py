@@ -346,3 +346,20 @@ def save(name: str, out: str, accent: str, ground: str, width: int = 1600, heigh
     else:
         img.save(path)
     return {"file": str(path), "kb": round(path.stat().st_size / 1024), "size": [width, height], "calm": calm(rgb)}
+
+
+# The pictures in the gallery and the README: a colour per look, each on a dark and a light ground.
+SHOWN = {"limb": "#0f766e", "silk": "#c2410c", "halo": "#be123c", "sheets": "#0e7490", "ridges": "#15803d", "plume": "#b45309",
+         "current": "#0369a1", "ember": "#9a3412", "reeded": "#ac495d", "dusk": "#a16207"}
+GROUNDS = {"dark": "#0b0c10", "light": "#f8f7f4"}
+
+
+def examples(ex: Path) -> list[tuple[str, int]]:
+    """Draws SHOWN into ex/gradients/."""
+    done = []
+    for name, accent in SHOWN.items():
+        for theme, ground in GROUNDS.items():
+            out = ex / "gradients" / f"{name}-{theme}.webp"
+            save(name, str(out), accent, ground, 1440, 720, max_kb=100)
+            done.append((f"gradients/{out.name}", out.stat().st_size))
+    return done

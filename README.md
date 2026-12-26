@@ -1,8 +1,10 @@
 # textures
 
-![urbanodx/textures: our own texture stock, image effects and Void Gacha's materials](docs/banner.jpg)
+![urbanodx/textures: our own textures, gradients, image effects and Void Gacha's materials](docs/banner.jpg)
 
-Our own texture stock, image effects and Void Gacha's materials, for any UrbanoDX project. Everything is drawn from
+**See everything: https://labs.urbanodx.com/textures/gallery.html**
+
+Our own texture stock, gradients, image effects and Void Gacha's materials, for any UrbanoDX project. Everything is drawn from
 code and seeds (no source image, nothing of anyone else's, nothing to pay), except the Kenney particle sprites (CC0,
 credited). Started 2026-12-02 instead of paying for a texture site (Urbano: "create our own stock of similar looks and
 not pay, then store them somewhere so we can reuse them in other projects").
@@ -14,14 +16,39 @@ Status and history: [LOGBOOK.md](LOGBOOK.md). Gallery of everything: `gallery.ht
 | 18 textures: black SVGs used as CSS masks, most seamless tiles | `src/urbanodx_textures/assets/stock/` |
 | `textures.css`: one class each, fades, motion, two colour-only looks | `src/urbanodx_textures/assets/textures.css` |
 | 9 image effects: halftone, dither (Bayer, Floyd, Atkinson, blue noise), ASCII, contour, riso, CRT, mosaic, stipple, duotone | `textures effect ...` |
-| 10 gradients with a light source, coloured from a site's accent and ground | `textures gradient ...` |
+| [10 gradients](#gradients-with-a-light-source), coloured from a site's accent and ground | `textures gradient ...`, pictures in `examples/gradients/` |
 | 34 Void Gacha materials as plain three.js, a ball and a 1200 x 630 hero frame each | `src/urbanodx_textures/assets/void/` |
 | Kenney Particle Pack sprites (CC0) used in Void Gacha | `src/urbanodx_textures/assets/sprites/` |
-| Living letters: nine scenes or your photo as moving ASCII (WebGL2 demo, live on textures.urbanodx.com) | `living/` |
+| Living letters: nine scenes or your photo as moving ASCII (WebGL2 demo, live on labs.urbanodx.com/textures/) | `living/` |
 
 The 18 textures at full strength (on a site they sit one step off the background colour):
 
 ![The 18 textures: contour, contour-ridge, drift, hatch, rings, scanlines, halftone-edge, halftone-bloom, dot-grid, stipple, stipple-even, grain, grain-riso, dither-edge, dither-blue, dither-noise, mosaic, glyphs](docs/textures.png)
+
+## Gradients with a light source
+
+![The ten gradients in three colour pairs: limb, silk, halo, plume, current, ember, sheets, reeded, ridges, dusk](docs/gradients.jpg)
+
+```bash
+uvx --from git+https://github.com/urbanodx/textures@v0.4.1 textures gradient silk web/static/band.webp --accent '#0e7490' --ground '#0b0c10'
+textures gradient list       # the ten looks
+```
+
+One picture from two colours: the site's accent and its ground (dark ground: light on dark; light ground: ink on paper).
+A second hue beside the accent, the shadows and the lights are chosen from the accent, so a picture holds two or three hues.
+The seed comes from the accent, so two sites with different accents never get the same picture. Options: `--size
+1600x900`, `--flip` (the calm side goes right), `--seed`, `--grain`, `--max-kb 120` (WebP and JPEG quality falls until it
+fits). It prints the lowest text contrast on the left, right, top and bottom part: put text only where it says 4.5:1 or more.
+
+- What makes them work: colour across the whole frame, shadows in deep violet or petrol instead of black, crisp edges next
+  to soft ones, and grain you can see. `--grain 1` is the drawn strength, 0 is smooth.
+- `limb`, `silk`, `halo`, `sheets`, `ridges` and `plume` keep the left side quiet for a title; the other four fill the frame.
+- One per page, never behind a form, a table or numbers. `dusk` in blue or purple is the blob every AI site has: skip it.
+- A site with a dark and a light theme needs two files, one per ground.
+
+Started 2026-12-26 from [a post by Lutz](https://x.com/lutzvis/status/2136499992290578812) (gradientarchive.com, whose free
+gradients are for personal use only). Drawn from our own maths and colours; nothing of theirs is in here. The gallery
+shows the ten as part of our own stock: not for sale, and not a gradient library or editor.
 
 ## Use it in a site (CSS)
 
@@ -82,31 +109,6 @@ photos and renders, never a listing's or another company's photo.
 
 ![The sample picture through every effect: halftone, blue noise dither, ASCII, contour, riso, CRT, duotone, stipple, mosaic, Bayer dither and contour on a word](docs/effects.jpg)
 
-## Gradients with a light source
-
-![The ten gradients in three colour pairs: limb, silk, halo, plume, current, ember, sheets, reeded, ridges, dusk](docs/gradients.jpg)
-
-```bash
-uvx --from git+https://github.com/urbanodx/textures@v0.4.0 textures gradient silk web/static/band.webp --accent '#0e7490' --ground '#0b0c10'
-textures gradient list       # the ten looks
-```
-
-One picture from two colours: the site's accent and its ground (dark ground: light on dark; light ground: ink on paper).
-A second hue beside the accent, the shadows and the lights are chosen from the accent, so a picture holds two or three hues.
-The seed comes from the accent, so two sites with different accents never get the same picture. Options: `--size
-1600x900`, `--flip` (the calm side goes right), `--seed`, `--grain`, `--max-kb 120` (WebP and JPEG quality falls until it
-fits). It prints the lowest text contrast on the left, right, top and bottom part: put text only where it says 4.5:1 or more.
-
-- What makes them work: colour across the whole frame, shadows in deep violet or petrol instead of black, crisp edges next
-  to soft ones, and grain you can see. `--grain 1` is the drawn strength, 0 is smooth.
-- `limb`, `silk`, `halo`, `sheets`, `ridges` and `plume` keep the left side quiet for a title; the other four fill the frame.
-- One per page, never behind a form, a table or numbers. `dusk` in blue or purple is the blob every AI site has: skip it.
-- A site with a dark and a light theme needs two files, one per ground.
-
-Started 2026-12-26 from [a post by Lutz](https://x.com/lutzvis/status/2136499992290578812) (gradientarchive.com, whose free
-gradients are for personal use only). Drawn from our own maths and colours; nothing of theirs is in here. The ten are for
-our own sites, not a gradient library to publish.
-
 ## Void Gacha materials (three.js)
 
 ![Six Void Gacha materials turning: Aurora, Cosmic-Foam Drift, Solar-Flare, Matrix Cascade, Chrome, Dimension-rift](docs/void.gif)
@@ -131,8 +133,8 @@ All 34, as the baked balls in `assets/void/balls/`:
 
 ## Living letters (WebGL2)
 
-**Live: https://textures.urbanodx.com/living/** (served by the private `urbanodx/textures-site`, which rebuilds from
-this repo's `pro` every hour; the texture gallery is at `/gallery.html`).
+**Live: https://labs.urbanodx.com/textures/living/** (served by the private `urbanodx/textures-site`, which rebuilds from
+this repo's `pro` a few times a day; the gallery is at `/textures/gallery.html`).
 
 ![Nine scenes drawn with letters that turn with the motion: grass, wheat, fire, sea, aurora, rain, snow, smoke, galaxy](docs/living.jpg)
 

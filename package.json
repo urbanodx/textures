@@ -1,6 +1,6 @@
 {
   "name": "@urbanodx/textures",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Our own texture stock (SVG masks + CSS) and Void Gacha's three.js materials",
   "type": "module",

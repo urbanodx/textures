@@ -3,7 +3,7 @@
 # Update it with every logbook entry. Contract: urbanodx/monorepo docs/CONVENTIONS.md, Project status.
 status: active
 goal: 'One shared stock of textures, image effects and game materials that every UrbanoDX project uses instead of paying a texture site'
-now: 'v0.4.0 on GitHub (public) since 2026-12-26: 18 textures, 10 gradients (textures gradient, redrawn in v0.4.0, used by the Product Factory), 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain). Since 2026-12-11 also living/: a WebGL2 demo of moving ASCII letters, nine scenes or your photo, live on https://textures.urbanodx.com/living/ (private urbanodx/textures-site rebuilds it from pro every hour)'
+now: 'v0.4.1 on GitHub (public) since 2026-12-26: 18 textures, 10 gradients (textures gradient, redrawn in v0.4.0, used by the Product Factory), 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain). Since 2026-12-11 also living/: a WebGL2 demo of moving ASCII letters, nine scenes or your photo, live on https://labs.urbanodx.com/textures/living/, and the gallery of everything at https://labs.urbanodx.com/textures/gallery.html (private urbanodx/textures-site rebuilds both from pro; textures.urbanodx.com redirects there)'
 next:
   - 'When a site next wants a texture, install it from here (textures install) and note the site in this logbook'
   - 'If Void Gacha adds or changes a shader: textures void-sync, then tools/bake_void.py'
@@ -18,6 +18,19 @@ updated: 2026-12-26
 # textures · Logbook
 
 What happened to the library and why. Newest entry first. How to use it: [README.md](README.md).
+
+## 2026-12-26: v0.4.1, the gradients on the web gallery and up front on GitHub
+
+Urbano: "ok good, also add them to our web that and github repo". https://labs.urbanodx.com/textures/gallery.html now opens
+with the ten gradients, each on a dark and a light ground, with links to every section. The living letters page, the front
+door, links to it; nothing did before. On GitHub: the gradients come first in the README, the banner names them, the 20
+pictures are in `examples/gradients/`, and the repo page links to the gallery. The drawing code did not change.
+
+Decisions:
+- "Our web" read as this library's own site, not urbanodx.com: it is where the textures already are.
+- Shown, not offered as a product: gradientarchive.com's terms forbid a competing library built from theirs. Ours is our
+  own code, names and colours, and it stays a part of this stock.
+- The Factory stays pinned to v0.4.0, which draws the same pictures.
 
 ## 2026-12-26: v0.4.0, the ten gradients drawn again
 
