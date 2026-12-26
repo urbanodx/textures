@@ -84,19 +84,22 @@ photos and renders, never a listing's or another company's photo.
 
 ## Gradients with a light source
 
-![The ten gradients in five colour pairs: limb, silk, halo, plume, current, ember, sheets, reeded, ridges, dusk](docs/gradients.jpg)
+![The ten gradients in three colour pairs: limb, silk, halo, plume, current, ember, sheets, reeded, ridges, dusk](docs/gradients.jpg)
 
 ```bash
-uvx --from git+https://github.com/urbanodx/textures@v0.3.0 textures gradient silk web/static/band.webp --accent '#0e7490' --ground '#0b0c10'
-textures gradient list       # the ten looks and where each one is calm
+uvx --from git+https://github.com/urbanodx/textures@v0.4.0 textures gradient silk web/static/band.webp --accent '#0e7490' --ground '#0b0c10'
+textures gradient list       # the ten looks
 ```
 
 One picture from two colours: the site's accent and its ground (dark ground: light on dark; light ground: ink on paper).
+A second hue beside the accent, the shadows and the lights are chosen from the accent, so a picture holds two or three hues.
 The seed comes from the accent, so two sites with different accents never get the same picture. Options: `--size
-1600x900`, `--flip` (the calm side goes right), `--seed`, `--grain`, `--max-kb 90` (WebP and JPEG quality falls until it
+1600x900`, `--flip` (the calm side goes right), `--seed`, `--grain`, `--max-kb 120` (WebP and JPEG quality falls until it
 fits). It prints the lowest text contrast on the left, right, top and bottom part: put text only where it says 4.5:1 or more.
 
-- What makes them work: one light, a hue that travels from shadow to highlight, one large calm area, fine grain.
+- What makes them work: colour across the whole frame, shadows in deep violet or petrol instead of black, crisp edges next
+  to soft ones, and grain you can see. `--grain 1` is the drawn strength, 0 is smooth.
+- `limb`, `silk`, `halo`, `sheets`, `ridges` and `plume` keep the left side quiet for a title; the other four fill the frame.
 - One per page, never behind a form, a table or numbers. `dusk` in blue or purple is the blob every AI site has: skip it.
 - A site with a dark and a light theme needs two files, one per ground.
 

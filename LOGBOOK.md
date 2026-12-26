@@ -3,7 +3,7 @@
 # Update it with every logbook entry. Contract: urbanodx/monorepo docs/CONVENTIONS.md, Project status.
 status: active
 goal: 'One shared stock of textures, image effects and game materials that every UrbanoDX project uses instead of paying a texture site'
-now: 'v0.3.0 on GitHub (public) since 2026-12-26: 18 textures, 10 gradients (textures gradient, used by the Product Factory), 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain). Since 2026-12-11 also living/: a WebGL2 demo of moving ASCII letters, nine scenes or your photo, live on https://textures.urbanodx.com/living/ (private urbanodx/textures-site rebuilds it from pro every hour)'
+now: 'v0.4.0 on GitHub (public) since 2026-12-26: 18 textures, 10 gradients (textures gradient, redrawn in v0.4.0, used by the Product Factory), 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain). Since 2026-12-11 also living/: a WebGL2 demo of moving ASCII letters, nine scenes or your photo, live on https://textures.urbanodx.com/living/ (private urbanodx/textures-site rebuilds it from pro every hour)'
 next:
   - 'When a site next wants a texture, install it from here (textures install) and note the site in this logbook'
   - 'If Void Gacha adds or changes a shader: textures void-sync, then tools/bake_void.py'
@@ -18,6 +18,22 @@ updated: 2026-12-26
 # textures · Logbook
 
 What happened to the library and why. Newest entry first. How to use it: [README.md](README.md).
+
+## 2026-12-26: v0.4.0, the ten gradients drawn again
+
+Urbano on v0.3.0: "improve them, not great". Next to the reference they were thin bright lines on black, in one hue, with
+grain nobody could see. All ten are redrawn: colour across the frame, a second hue beside the accent, violet or petrol
+shadows, crisp edges beside soft ones, Perlin noise folded on itself for the strands, and grain that moves a pixel along the
+colours so neighbours scatter into each other.
+
+Checked: every look on dark and light grounds in four accents; four page mock-ups with a title on the picture; the six looks
+the Factory uses in all 34 accents it allows, dark and light (408 pictures): each has a side where text reads at 4.5:1 or
+more. The first try of `silk` failed that on dark for 24 accents, so its strokes now start quiet on the left.
+
+Decisions:
+- Same ten names and options, so nothing that calls the command changes; `--grain` is now a strength (1 is normal).
+- `--max-kb` is 120, not 90: visible grain weighs more, and at 90 WebP smeared it.
+- A picture made with v0.3.0 stays as it is; the same command now draws a different one.
 
 ## 2026-12-26: v0.3.0, ten gradients with a light source
 
