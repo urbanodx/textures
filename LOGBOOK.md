@@ -3,7 +3,7 @@
 # Update it with every logbook entry. Contract: urbanodx/monorepo docs/CONVENTIONS.md, Project status.
 status: active
 goal: 'One shared stock of textures, image effects and game materials that every UrbanoDX project uses instead of paying a texture site'
-now: 'v0.2.0 on GitHub (public) since 2026-12-02: 18 textures, 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain). Since 2026-12-11 also living/: a WebGL2 demo of moving ASCII letters, nine scenes or your photo, live on https://textures.urbanodx.com/living/ (private urbanodx/textures-site rebuilds it from pro every hour)'
+now: 'v0.3.0 on GitHub (public) since 2026-12-26: 18 textures, 10 gradients (textures gradient, used by the Product Factory), 9 effects, 34 Void Gacha materials, Kenney sprites; README shows them in pictures and GIFs; first user Host Managers (its own copy of contour, halftone-edge, grain). Since 2026-12-11 also living/: a WebGL2 demo of moving ASCII letters, nine scenes or your photo, live on https://textures.urbanodx.com/living/ (private urbanodx/textures-site rebuilds it from pro every hour)'
 next:
   - 'When a site next wants a texture, install it from here (textures install) and note the site in this logbook'
   - 'If Void Gacha adds or changes a shader: textures void-sync, then tools/bake_void.py'
@@ -12,12 +12,26 @@ waiting_on_urbano: []
 recheck:
   - date: 2026-12-18
     what: 'Pulse component textures: living_view and living_share counts since 2026-12-11 (did sharing the link bring people?)'
-updated: 2026-12-11
+updated: 2026-12-26
 ---
 
 # textures · Logbook
 
 What happened to the library and why. Newest entry first. How to use it: [README.md](README.md).
+
+## 2026-12-26: v0.3.0, ten gradients with a light source
+
+Urbano dropped https://x.com/lutzvis/status/2136499992290578812 ("your AI agent has bad taste in gradients, give it one of
+these 10"): "add to our factory". `textures gradient <look> out.webp --accent --ground` draws one picture from a site's two
+colours; the Product Factory names a look in the design brief of six archetypes (monorepo `pulse/claude-fill/factory.py`).
+
+Checked: all ten looks looked at in seven colour pairs (dark, white, linen, sage); 1600 x 900 WebP files of 37 to 86 KB in
+0.5 s; the command prints the lowest text contrast per side; a wrong look or colour stops with a sentence.
+
+Decisions:
+- Our own drawing code, not his files: his free gradients are for personal use only and commercial use is USD 79 once.
+- Coloured from each site's accent instead of ten fixed pictures, so sites do not start to look alike.
+- Still pictures, no WebGL: nothing to load or run, and PageSpeed 80+ holds.
 
 ## 2026-12-11: living letters v0.2, live on textures.urbanodx.com
 

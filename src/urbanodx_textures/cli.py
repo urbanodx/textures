@@ -4,6 +4,8 @@
     textures install --to static/tex contour grain  copy chosen textures and a CSS file with only their classes
     textures effect halftone in.jpg out.svg --cols 90
     textures effect contour "text:Homes" out.svg
+    textures gradient list                          the ten lit gradients and where each is calm
+    textures gradient silk out.webp --accent '#1d4ed8' --ground '#0b0c10'   also --size 1600x900 --flip --seed 7
     textures sample out.jpg                         the made-up source picture
     textures build [names]                          redraw the stock and textures.css (in a checkout)
     textures check                                  exit 1 if the stock is not what the code draws
@@ -54,6 +56,16 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("name")
     p.add_argument("src")
     p.add_argument("out")
+    p = sub.add_parser("gradient")
+    p.add_argument("name")
+    p.add_argument("out", nargs="?")
+    p.add_argument("--accent")
+    p.add_argument("--ground")
+    p.add_argument("--size", default="1600x900")
+    p.add_argument("--seed", type=int)
+    p.add_argument("--grain", type=float, default=.022)
+    p.add_argument("--max-kb", type=int, default=90)
+    p.add_argument("--flip", action="store_true", help="mirror it: the calm side goes right")
     p = sub.add_parser("sample")
     p.add_argument("out")
     p = sub.add_parser("build")
@@ -90,6 +102,22 @@ def main(argv: list[str] | None = None) -> None:
         kw = {flag.lstrip("-").replace("-", "_"): _num(v) for flag, v in zip(rest[::2], rest[1::2])}
         EFFECTS[args.name](args.src, args.out, **kw)
         print(args.out)
+    elif args.cmd == "gradient":
+        from .gradients import LOOKS, save
+        if args.name == "list":
+            for name, (_, use) in LOOKS.items():
+                print(f"{name:8} {use}")
+            return
+        if not (args.out and args.accent and args.ground):
+            sys.exit("textures gradient <name> <out.webp> --accent '#rrggbb' --ground '#rrggbb'")
+        try:
+            width, height = (int(v) for v in args.size.lower().split("x"))
+            done = save(args.name, args.out, args.accent, args.ground, width, height, args.seed, args.grain, args.flip, args.max_kb)
+        except ValueError as e:
+            sys.exit(str(e))
+        print(f"{done['file']}  {width}x{height}  {done['kb']} KB")
+        for side, (ink, ratio) in done["calm"].items():
+            print(f"  {side:6} text {ink} {ratio}:1" + ("" if ratio >= 4.5 else "  too low for text"))
     elif args.cmd == "sample":
         from .effects import sample
         sample(args.out)

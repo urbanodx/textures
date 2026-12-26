@@ -14,6 +14,7 @@ Status and history: [LOGBOOK.md](LOGBOOK.md). Gallery of everything: `gallery.ht
 | 18 textures: black SVGs used as CSS masks, most seamless tiles | `src/urbanodx_textures/assets/stock/` |
 | `textures.css`: one class each, fades, motion, two colour-only looks | `src/urbanodx_textures/assets/textures.css` |
 | 9 image effects: halftone, dither (Bayer, Floyd, Atkinson, blue noise), ASCII, contour, riso, CRT, mosaic, stipple, duotone | `textures effect ...` |
+| 10 gradients with a light source, coloured from a site's accent and ground | `textures gradient ...` |
 | 34 Void Gacha materials as plain three.js, a ball and a 1200 x 630 hero frame each | `src/urbanodx_textures/assets/void/` |
 | Kenney Particle Pack sprites (CC0) used in Void Gacha | `src/urbanodx_textures/assets/sprites/` |
 | Living letters: nine scenes or your photo as moving ASCII (WebGL2 demo, live on textures.urbanodx.com) | `living/` |
@@ -80,6 +81,28 @@ photos and renders, never a listing's or another company's photo.
 <br clear="right">
 
 ![The sample picture through every effect: halftone, blue noise dither, ASCII, contour, riso, CRT, duotone, stipple, mosaic, Bayer dither and contour on a word](docs/effects.jpg)
+
+## Gradients with a light source
+
+![The ten gradients in five colour pairs: limb, silk, halo, plume, current, ember, sheets, reeded, ridges, dusk](docs/gradients.jpg)
+
+```bash
+uvx --from git+https://github.com/urbanodx/textures@v0.3.0 textures gradient silk web/static/band.webp --accent '#0e7490' --ground '#0b0c10'
+textures gradient list       # the ten looks and where each one is calm
+```
+
+One picture from two colours: the site's accent and its ground (dark ground: light on dark; light ground: ink on paper).
+The seed comes from the accent, so two sites with different accents never get the same picture. Options: `--size
+1600x900`, `--flip` (the calm side goes right), `--seed`, `--grain`, `--max-kb 90` (WebP and JPEG quality falls until it
+fits). It prints the lowest text contrast on the left, right, top and bottom part: put text only where it says 4.5:1 or more.
+
+- What makes them work: one light, a hue that travels from shadow to highlight, one large calm area, fine grain.
+- One per page, never behind a form, a table or numbers. `dusk` in blue or purple is the blob every AI site has: skip it.
+- A site with a dark and a light theme needs two files, one per ground.
+
+Started 2026-12-26 from [a post by Lutz](https://x.com/lutzvis/status/2136499992290578812) (gradientarchive.com, whose free
+gradients are for personal use only). Drawn from our own maths and colours; nothing of theirs is in here. The ten are for
+our own sites, not a gradient library to publish.
 
 ## Void Gacha materials (three.js)
 
@@ -177,6 +200,7 @@ and `__init__.py`, and add a LOGBOOK entry. Branch `pro` only; no CI, nothing de
 ```text
 src/urbanodx_textures/
   stock.py      the textures and the CSS generator      fields.py   noise fields, blue noise, marching squares
+  gradients.py  accent + ground -> picture
   effects.py    picture -> look                         void.py     void-sync from the game
   gallery.py    gallery.html                            cli.py      the `textures` command
   assets/       what sites copy: stock/, textures.css, void/, sprites/
